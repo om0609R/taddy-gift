@@ -1,0 +1,1044 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Puchkii Taddy 💗</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family: "Segoe UI", sans-serif;
+    background:#09040d;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* ================= PASSWORD SCREEN ================= */
+
+#lockScreen{
+    position:fixed;
+    inset:0;
+    z-index:99999;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:
+        radial-gradient(circle at 50% 40%, rgba(255,105,180,.25), transparent 35%),
+        linear-gradient(135deg,#170817,#09040d,#190716);
+}
+
+.lockStars{
+    position:absolute;
+    inset:0;
+    background-image:
+        radial-gradient(circle, white 1px, transparent 1px),
+        radial-gradient(circle, #ff9bd4 1px, transparent 1px);
+    background-size:75px 75px,110px 110px;
+    opacity:.35;
+    animation:starsMove 15s linear infinite;
+}
+
+@keyframes starsMove{
+    from{transform:translateY(0);}
+    to{transform:translateY(-100px);}
+}
+
+.lockCard{
+    position:relative;
+    z-index:2;
+    width:min(90%,430px);
+    padding:42px 28px;
+    text-align:center;
+    border-radius:30px;
+    background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.18);
+    box-shadow:0 0 70px rgba(255,74,174,.25);
+    backdrop-filter:blur(18px);
+    animation:cardFloat 3s ease-in-out infinite;
+}
+
+@keyframes cardFloat{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-8px);}
+}
+
+.lockIcon{
+    font-size:55px;
+    margin-bottom:15px;
+}
+
+.lockCard h1{
+    font-size:30px;
+    color:#ffb6df;
+    margin-bottom:10px;
+}
+
+.lockCard p{
+    color:#f4cde3;
+    margin-bottom:25px;
+}
+
+#password{
+    width:100%;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:15px;
+    text-align:center;
+    font-size:20px;
+    letter-spacing:7px;
+    background:rgba(255,255,255,.12);
+    color:white;
+    border:1px solid rgba(255,255,255,.2);
+}
+
+#password::placeholder{
+    color:#d7a6c4;
+    letter-spacing:2px;
+}
+
+.unlockBtn{
+    width:100%;
+    margin-top:15px;
+    padding:15px;
+    border:0;
+    border-radius:15px;
+    cursor:pointer;
+    font-size:17px;
+    font-weight:bold;
+    color:white;
+    background:linear-gradient(135deg,#ff4fa8,#a855f7);
+    box-shadow:0 10px 30px rgba(255,79,168,.3);
+    transition:.3s;
+}
+
+.unlockBtn:hover{
+    transform:scale(1.03);
+    box-shadow:0 15px 40px rgba(255,79,168,.5);
+}
+
+#error{
+    color:#ff7cae;
+    margin-top:12px;
+    min-height:20px;
+}
+
+/* ================= MAIN WEBSITE ================= */
+
+#mainSite{
+    display:none;
+    min-height:100vh;
+    background:
+        radial-gradient(circle at 20% 20%,rgba(255,80,170,.17),transparent 30%),
+        radial-gradient(circle at 80% 70%,rgba(168,85,247,.15),transparent 30%),
+        linear-gradient(135deg,#100711,#180916,#09040d);
+}
+
+.hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    overflow:hidden;
+    padding:30px 20px;
+}
+
+.heroContent{
+    position:relative;
+    z-index:5;
+    max-width:900px;
+}
+
+.smallText{
+    font-size:15px;
+    letter-spacing:5px;
+    color:#ffc3e5;
+    text-transform:uppercase;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:clamp(45px,9vw,100px);
+    line-height:1;
+    background:linear-gradient(90deg,#fff,#ff9bd4,#d9a7ff,#fff);
+    -webkit-background-clip:text;
+    color:transparent;
+    animation:glowText 3s ease-in-out infinite;
+}
+
+@keyframes glowText{
+    0%,100%{filter:drop-shadow(0 0 10px rgba(255,105,180,.25));}
+    50%{filter:drop-shadow(0 0 30px rgba(255,105,180,.7));}
+}
+
+.heroSubtitle{
+    margin-top:25px;
+    font-size:clamp(18px,3vw,25px);
+    color:#ffd9ed;
+}
+
+.heroDate{
+    margin-top:15px;
+    color:#e8bce0;
+}
+
+.scrollBtn{
+    display:inline-block;
+    margin-top:35px;
+    padding:14px 28px;
+    border-radius:50px;
+    text-decoration:none;
+    color:white;
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.2);
+    transition:.3s;
+}
+
+.scrollBtn:hover{
+    background:rgba(255,105,180,.2);
+    transform:translateY(-4px);
+}
+
+/* ================= FLOATING ELEMENTS ================= */
+
+.float{
+    position:absolute;
+    pointer-events:none;
+    user-select:none;
+    animation:floatAround linear infinite;
+}
+
+@keyframes floatAround{
+    0%{
+        transform:translateY(110vh) rotate(0deg);
+        opacity:0;
+    }
+    10%{opacity:1;}
+    90%{opacity:1;}
+    100%{
+        transform:translateY(-120px) rotate(360deg);
+        opacity:0;
+    }
+}
+
+.b1{left:5%;font-size:35px;animation-duration:13s;}
+.b2{left:18%;font-size:28px;animation-duration:17s;animation-delay:2s;}
+.b3{left:38%;font-size:32px;animation-duration:15s;animation-delay:4s;}
+.b4{left:60%;font-size:25px;animation-duration:19s;animation-delay:1s;}
+.b5{left:80%;font-size:40px;animation-duration:14s;animation-delay:5s;}
+.b6{left:92%;font-size:25px;animation-duration:18s;animation-delay:3s;}
+
+/* ================= SECTIONS ================= */
+
+section{
+    position:relative;
+    padding:90px 20px;
+}
+
+.sectionTitle{
+    text-align:center;
+    font-size:clamp(32px,6vw,55px);
+    color:#ffb9dd;
+    margin-bottom:18px;
+}
+
+.sectionSub{
+    text-align:center;
+    color:#d8b9ce;
+    max-width:650px;
+    margin:0 auto 50px;
+    line-height:1.8;
+}
+
+/* ================= SURPRISE ================= */
+
+.surprise{
+    text-align:center;
+}
+
+.surpriseBox{
+    max-width:700px;
+    margin:auto;
+    padding:45px 25px;
+    border-radius:30px;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:0 20px 70px rgba(0,0,0,.3);
+    backdrop-filter:blur(12px);
+}
+
+.gift{
+    font-size:90px;
+    cursor:pointer;
+    display:inline-block;
+    animation:giftBounce 1.5s infinite;
+}
+
+@keyframes giftBounce{
+    0%,100%{transform:translateY(0) rotate(-3deg);}
+    50%{transform:translateY(-12px) rotate(3deg);}
+}
+
+.surpriseBtn{
+    display:block;
+    margin:25px auto 0;
+    padding:16px 30px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(135deg,#ff4fa8,#9b5cff);
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 10px 35px rgba(255,79,168,.3);
+}
+
+#surpriseMessage{
+    display:none;
+    margin-top:30px;
+    line-height:2;
+    color:#ffe3f1;
+    font-size:18px;
+    animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(15px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+/* ================= CAKE ================= */
+
+.cakeSection{
+    text-align:center;
+}
+
+.cake{
+    position:relative;
+    width:250px;
+    height:180px;
+    margin:70px auto 30px;
+}
+
+.plate{
+    position:absolute;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:280px;
+    height:25px;
+    border-radius:50%;
+    background:#f7c8e3;
+    box-shadow:0 0 25px rgba(255,180,220,.3);
+}
+
+.cakeBase{
+    position:absolute;
+    bottom:20px;
+    left:25px;
+    width:200px;
+    height:95px;
+    border-radius:15px 15px 25px 25px;
+    background:linear-gradient(#ff8bc6,#d94f9e);
+    box-shadow:inset 0 -10px 0 rgba(0,0,0,.12);
+}
+
+.icing{
+    position:absolute;
+    top:50px;
+    left:25px;
+    width:200px;
+    height:35px;
+    border-radius:20px 20px 12px 12px;
+    background:#fff0fa;
+}
+
+.icing:after{
+    content:"";
+    position:absolute;
+    left:30px;
+    top:20px;
+    width:15px;
+    height:25px;
+    border-radius:0 0 10px 10px;
+    background:#fff0fa;
+    box-shadow:
+    45px 3px 0 #fff0fa,
+    90px -1px 0 #fff0fa,
+    135px 3px 0 #fff0fa;
+}
+
+.candle{
+    position:absolute;
+    width:15px;
+    height:55px;
+    background:linear-gradient(90deg,#ffd0ea,#ff72b7);
+    top:0;
+    left:118px;
+    border-radius:5px;
+}
+
+.flame{
+    position:absolute;
+    width:20px;
+    height:30px;
+    background:#ffd166;
+    border-radius:50% 50% 50% 50%;
+    top:-28px;
+    left:-2px;
+    box-shadow:0 0 25px #ffb347;
+    animation:flame 0.8s infinite alternate;
+}
+
+@keyframes flame{
+    from{transform:scale(.85) rotate(-4deg);}
+    to{transform:scale(1.05) rotate(5deg);}
+}
+
+.wishText{
+    color:#ffd8ec;
+    line-height:1.8;
+}
+
+/* ================= MESSAGE ================= */
+
+.messageCard{
+    max-width:800px;
+    margin:auto;
+    padding:50px 35px;
+    border-radius:30px;
+    background:linear-gradient(135deg,rgba(255,105,180,.12),rgba(168,85,247,.09));
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:0 25px 80px rgba(0,0,0,.3);
+    text-align:center;
+}
+
+.messageCard p{
+    color:#ffe5f2;
+    line-height:2;
+    font-size:18px;
+}
+
+/* ================= PHOTOS ================= */
+
+.photos{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+    max-width:1000px;
+    margin:auto;
+}
+
+.photo{
+    height:350px;
+    border-radius:25px;
+    overflow:hidden;
+    position:relative;
+    background:
+        linear-gradient(135deg,#ff8ac5,#8d58d8);
+    border:1px solid rgba(255,255,255,.15);
+    box-shadow:0 15px 50px rgba(0,0,0,.3);
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.photo:hover img{
+    transform:scale(1.08);
+}
+
+.photo span{
+    position:absolute;
+    bottom:15px;
+    left:15px;
+    right:15px;
+    padding:10px;
+    border-radius:12px;
+    background:rgba(0,0,0,.35);
+    backdrop-filter:blur(8px);
+    text-align:center;
+}
+
+/* ================= FINAL ================= */
+
+.final{
+    min-height:80vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.finalContent{
+    max-width:800px;
+}
+
+.bigHeart{
+    font-size:90px;
+    animation:heartBeat 1.2s infinite;
+}
+
+@keyframes heartBeat{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.15);}
+}
+
+.final h2{
+    font-size:clamp(35px,7vw,70px);
+    color:#ffb6dd;
+    margin:20px 0;
+}
+
+.final p{
+    color:#e8c5da;
+    line-height:1.8;
+    font-size:18px;
+}
+
+/* ================= MUSIC BUTTON ================= */
+
+.musicButton{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    z-index:1000;
+    width:55px;
+    height:55px;
+    border:none;
+    border-radius:50%;
+    background:linear-gradient(135deg,#ff4fa8,#9b5cff);
+    color:white;
+    font-size:23px;
+    cursor:pointer;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+/* ================= CONFETTI ================= */
+
+.confetti{
+    position:fixed;
+    width:9px;
+    height:15px;
+    top:-20px;
+    z-index:10000;
+    pointer-events:none;
+    animation:confettiFall linear forwards;
+}
+
+@keyframes confettiFall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+        opacity:0;
+    }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:700px){
+
+    section{
+        padding:70px 15px;
+    }
+
+    .lockCard{
+        padding:35px 20px;
+    }
+
+    .photos{
+        grid-template-columns:1fr;
+        max-width:450px;
+    }
+
+    .photo{
+        height:400px;
+    }
+
+    .messageCard{
+        padding:35px 22px;
+    }
+
+    .cake{
+        transform:scale(.85);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= PASSWORD SCREEN ================= -->
+
+<div id="lockScreen">
+
+    <div class="lockStars"></div>
+
+    <div class="lockCard">
+
+        <div class="lockIcon">🔐</div>
+
+        <h1>A Little Surprise 💗</h1>
+
+        <p>Only someone special can open this...</p>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter password"
+            maxlength="4"
+            inputmode="numeric"
+        >
+
+        <button class="unlockBtn" onclick="unlockWebsite()">
+            Unlock The Surprise ✨
+        </button>
+
+        <div id="error"></div>
+
+    </div>
+</div>
+
+
+<!-- ================= MAIN WEBSITE ================= -->
+
+<div id="mainSite">
+
+    <!-- MUSIC -->
+    <audio id="birthdayMusic" loop>
+        <source src="
+        brithday.mp3" type="audio/mpeg">
+    </audio>
+
+
+    <!-- FLOATING ELEMENTS -->
+
+    <div class="float b1">💗</div>
+    <div class="float b2">🦋</div>
+    <div class="float b3">✨</div>
+    <div class="float b4">🌸</div>
+    <div class="float b5">💖</div>
+    <div class="float b6">🎀</div>
+
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+
+        <div class="heroContent">
+
+            <div class="smallText">
+                A Special Day For Someone Special
+            </div>
+
+            <h1>
+                Happy Birthday<br>
+                Puchkii Taddy 💗
+            </h1>
+
+            <p class="heroSubtitle">
+                Today is all about you ✨
+            </p>
+
+            <p class="heroDate">
+                🌸 A beautiful day to celebrate a beautiful soul 🌸
+            </p>
+
+            <a href="#surprise" class="scrollBtn">
+                Scroll For Your Surprise ↓
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- SURPRISE -->
+
+    <section class="surprise" id="surprise">
+
+        <h2 class="sectionTitle">
+            A Little Surprise 🎁
+        </h2>
+
+        <p class="sectionSub">
+            There is something waiting for you.
+            Maybe you should open it... 💗
+        </p>
+
+        <div class="surpriseBox">
+
+            <div class="gift">🎁</div>
+
+            <button class="surpriseBtn" onclick="openSurprise()">
+                Open Your Surprise ✨
+            </button>
+
+            <div id="surpriseMessage">
+
+                💗 <strong>Hey Puchkii Taddy!</strong> 💗
+
+                <br><br>
+
+                
+                Ajker din ta onano din er moto normal day naa!!Bcz ajke tomar brithday.
+                
+                brommoguru kase etai partona jee tumi jate susto tako er vhalo tako. 🌸
+
+                <br><br>
+
+                
+                Protidin ii jate tomar muke hasi take er mon vhalo take.Tomar jibon er potita din ii jeno shuvho hoi.Tomar sob mon er iccha jeno pupor hai tai partona kori brommogurur kache.  ✨
+
+                <br><br>
+
+                E bhabe ii haste tako,er jibon e successfull person how
+                er tumi jemon ek jon chomotkar manush,temon ii tako karo jonno tomar e cuteness er pretyness ses kori o na. 🦋
+
+                <br><br>
+
+                <strong>Happy Birthday once again! 🎂💗✨</strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CAKE -->
+
+    <section class="cakeSection">
+
+        <h2 class="sectionTitle">
+            Make A Wish 🎂
+        </h2>
+
+        <p class="sectionSub">
+            
+            tomar prety cok bondo kore akta wish chow jeta brommoguru tik ii puron korbe . ✨
+        </p>
+
+        <div class="cake">
+
+            <div class="plate"></div>
+
+            <div class="cakeBase"></div>
+
+            <div class="icing"></div>
+
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+
+        </div>
+
+        <p class="wishText">
+            May every little wish in your heart find its way to you. 💗
+        </p>
+
+    </section>
+
+
+    <!-- MESSAGE -->
+
+    <section>
+
+        <h2 class="sectionTitle">
+            A Message For You 💌
+        </h2>
+
+        <p class="sectionSub">
+            Some wishes are too special to fit inside a simple birthday card.
+        </p>
+
+        <div class="messageCard">
+
+            <p>
+                Dear Puchkii Taddy,
+                <br><br>
+
+                Ajke tomar special day, ami sudu eta i wish kori je
+               jate tomar full life tomar mon er iccha tomo ii jai er tomar life e happyness,peace and sundor moi muhutte borti take.
+
+                <br><br>
+
+                tomar jibon er protita nutun dhap 
+                ii jeno sundor hoi er probitro hoi.
+
+                <br><br>
+
+                I hope you always have reason to smile,
+                people who genuinely care about you,
+                and moments that make your heart happy.
+
+                <br><br>
+
+                Never forget how special you are. 🌷
+
+                <br><br>
+
+                Once again...
+
+                <br>
+
+                <strong>
+                    HAPPY BIRTHDAY PUCHKII TADDY! 🎂💗
+                </strong>
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PHOTOS -->
+
+    <section>
+
+        <h2 class="sectionTitle">
+            Little Memories 📸
+        </h2>
+
+        <p class="sectionSub">
+            Add your favorite pictures here and turn this page
+            into your own little memory book. 💗
+        </p>
+
+        <div class="photos">
+
+            <div class="photo">
+                <img src="photo1.jpg" alt="Memory 1"
+                     onerror="this.style.display='none'">
+                <span>Beautiful Memory ✨</span>
+            </div>
+
+            <div class="photo">
+                <img src="photo2.jpg" alt="Memory 2"
+                     onerror="this.style.display='none'">
+                <span>Sweet Moment 🌸</span>
+            </div>
+
+            <div class="photo">
+                <img src="photo3.jpg" alt="Memory 3"
+                     onerror="this.style.display='none'">
+                <span>One More Smile 💗</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL -->
+
+    <section class="final">
+
+        <div class="finalContent">
+
+            <div class="bigHeart">💗</div>
+
+            <h2>
+                Keep Shining,
+                Puchkii Taddy ✨
+            </h2>
+
+            <p>
+                May this year bring you countless reasons
+                to smile, unforgettable memories,
+                and beautiful moments that stay forever.
+
+                <br><br>
+
+                Happy Birthday! 🎂🌸🦋
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MUSIC BUTTON -->
+
+    <button class="musicButton" onclick="toggleMusic()" id="musicButton">
+        🔊
+    </button>
+
+</div>
+
+
+<script>
+
+/* ================= PASSWORD ================= */
+
+const correctPassword = "0609";
+
+function unlockWebsite(){
+
+    const password = document.getElementById("password");
+    const error = document.getElementById("error");
+
+    if(password.value === correctPassword){
+
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("mainSite").style.display = "block";
+
+        const music = document.getElementById("birthdayMusic");
+
+        music.volume = 0.45;
+
+        music.play().catch(function(){
+            console.log("Music could not autoplay.");
+        });
+
+        createConfetti(100);
+
+    }else{
+
+        error.textContent = "Wrong password 💔 Try again.";
+
+        password.value = "";
+
+        setTimeout(()=>{
+            error.textContent = "";
+        },2500);
+    }
+}
+
+
+/* ENTER KEY */
+
+document.getElementById("password").addEventListener("keydown",function(event){
+
+    if(event.key === "Enter"){
+        unlockWebsite();
+    }
+
+});
+
+
+/* ================= SURPRISE ================= */
+
+function openSurprise(){
+
+    const message = document.getElementById("surpriseMessage");
+
+    message.style.display = "block";
+
+    createConfetti(160);
+
+    window.setTimeout(function(){
+
+        message.scrollIntoView({
+            behavior:"smooth",
+            block:"center"
+        });
+
+    },200);
+
+}
+
+
+/* ================= MUSIC ================= */
+
+let musicPlaying = true;
+
+function toggleMusic(){
+
+    const music = document.getElementById("birthdayMusic");
+    const button = document.getElementById("musicButton");
+
+    if(music.paused){
+
+        music.play();
+
+        button.textContent = "🔊";
+
+        musicPlaying = true;
+
+    }else{
+
+        music.pause();
+
+        button.textContent = "🔇";
+
+        musicPlaying = false;
+
+    }
+
+}
+
+
+/* ================= CONFETTI ================= */
+
+function createConfetti(amount){
+
+    const symbols = ["💗","💖","✨","🌸","🎀","🦋","⭐"];
+
+    for(let i=0;i<amount;i++){
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.textContent =
+            symbols[Math.floor(Math.random()*symbols.length)];
+
+        piece.style.left =
+            Math.random()*100 + "vw";
+
+        piece.style.fontSize =
+            (Math.random()*12+8) + "px";
+
+        piece.style.animationDuration =
+            (Math.random()*3+3) + "s";
+
+        piece.style.animationDelay =
+            Math.random()*1.5 + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(()=>{
+            piece.remove();
+        },6500);
+
+    }
+
+}
+
+
+/* ================= SMALL STAR BURST ================= */
+
+document.addEventListener("click",function(e){
+
+    if(
+        e.target.tagName === "BUTTON" ||
+        e.target.classList.contains("scrollBtn")
+    ){
+        createConfetti(15);
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+```
